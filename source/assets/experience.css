@@ -109,7 +109,8 @@
   .ov.right { bottom: auto; top: 76px; text-align: center; } .ov.right .sub { display: none; }
   .ov.caption { left: 20px; bottom: 10vh; }
   .ov.top { top: 80px; padding: 0 20px; }
-  .skip { top: auto; bottom: 14px; right: auto; left: 50%; translate: -50% 0; height: 32px; padding: 0 14px; font-size: 12px; }
+  .skip { display: none !important; } /* on phones the journey is meant to be experienced */
+  .journey { height: 2400vh; }
   .scroll-cue { display: none; }
   .ov.intro { bottom: 12vh; }
   .ov.left::before { inset: -30vh -20vw -20vh -20vw; }

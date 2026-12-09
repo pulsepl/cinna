@@ -651,7 +651,10 @@ function buildJourney() {
     const dt = Math.min(0.1, (now - last) / 1000); last = now;
     // scroll inertia: frame-rate independent critically-damped follow, no hijacking
     const k = 1 - Math.exp(-dt * 7.5);
-    P += (T - P) * k; if (Math.abs(T - P) < 1e-5) P = T;
+    let step = (T - P) * k;
+    // on phones a hard flick can't rush the story: progress moves at most ~1/18 of the journey per second
+    if (isMobile) { const cap = dt * 0.055; step = clamp(step, -cap * 1.6, cap); }
+    P += step; if (Math.abs(T - P) < 1e-5) P = T;
     intro = Math.min(1, intro + dt / 2.2);
     sx += (mx - sx) * (1 - Math.exp(-dt * 3)); sy += (my - sy) * (1 - Math.exp(-dt * 3));
     const t = P;
