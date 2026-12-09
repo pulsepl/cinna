@@ -34,6 +34,7 @@ const SPORTS = [
   { key: 'hockey', name: 'Hockey', photo: '1545471977-94cac22e71ed', line: 'Shinny, rec leagues and outdoor rinks.' },
   { key: 'boxing', name: 'Boxing', photo: '1517438322307-e67111335449', line: 'Classes, sparring and open gym.' },
   { key: 'fitness', name: 'Fitness', photo: '1517836357463-d25dfeac3438', line: 'Train together and stay consistent.' },
+  { key: 'motorsport', name: 'Motorsport', photo: '1572359642202-3cc832e60700', line: 'Track days, karting and Cars & Coffee, on closed courses.' },
 ];
 const PLACES = [ // real public places; games shown for them are labelled samples
   { name: 'Christie Pits Park', kind: 'Public park', lat: 43.6646, lng: -79.4206, sports: ['soccer', 'basketball', 'running'] },
@@ -55,6 +56,7 @@ const SAMPLE = {
   hockey: [['Withrow shinny', 'Sat 8:00 PM · Withrow Park', 4]],
   boxing: [['Fundamentals class', 'Thu 6:00 PM · Leslieville', 6]],
   fitness: [['Saturday circuit', 'Sat 9:00 AM · Downtown', 9]],
+  motorsport: [],
 };
 const nameOf = (k) => SPORTS.find((s) => s.key === k).name;
 $$('img[data-photo]').forEach((im) => { im.loading = 'lazy'; im.src = PHOTO(im.dataset.photo, isMobile ? 1000 : 1800); });
@@ -77,10 +79,10 @@ function selectSport(k) {
   const t = $('#sel-title'); t.style.opacity = 0;
   setTimeout(() => { t.textContent = s.name + '.'; $('#sel-line').textContent = s.line; t.style.opacity = 1; }, 180);
   const games = (SAMPLE[k] || []).map(([a, b, c]) => `<div class="opp"><div><b>${esc(a)}</b><span>${esc(b)}</span></div><span class="spots">${c} spots</span></div>`).join('');
-  const places = PLACES.filter((p) => p.sports.includes(k)).map((p) => p.name);
-  $('#sel-panel').innerHTML = `<h4>Upcoming near Toronto</h4>${games}
+  const places = k === 'motorsport' ? ['Canadian Tire Motorsport Park', 'Calabogie Motorsports Park', 'Grand Bend Motorplex', 'Toronto Motorsports Park'] : PLACES.filter((p) => p.sports.includes(k)).map((p) => p.name);
+  $('#sel-panel').innerHTML = `<h4>Upcoming near Toronto</h4>${games || '<p class="demo-note" style="font-size:13px">Driving events open with Cinna accounts. See the tracks in Ontario.</p>'}
     <h4 style="margin-top:8px">Places to play</h4><p style="font-size:14px;color:rgba(244,245,247,.75)">${places.length ? esc(places.join(' · ')) : 'Clubs and facilities join as Cinna grows.'}</p>
-    <div><a class="glass-btn solid" href="discover.html?sport=${k}">Explore ${esc(s.name.toLowerCase())} <span class="arrow">→</span></a></div>
+    <div><a class="glass-btn solid" href="${k === 'motorsport' ? 'motorsport.html' : 'discover.html?sport=' + k}">Explore ${esc(s.name.toLowerCase())} <span class="arrow">→</span></a></div>
     <p class="demo-note">Sample games while Cinna is in beta.</p>`;
 }
 selectSport('basketball');

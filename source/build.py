@@ -9,7 +9,7 @@ WORDMARK = '<img class="logo-img" src="assets/wordmark.png" alt="Cinna" width="1
 LOGO = '<img class="logo-img logo-full" src="assets/logo.png" alt="Cinna">'
 YEAR = datetime.date.today().year
 
-NAV = [("discover.html", "Discover"), ("index.html#competitions", "Competitions"), ("index.html#fantasy", "Fantasy"),
+NAV = [("discover.html", "Discover"), ("motorsport.html", "Motorsport"), ("competitions.html", "Competitions"),
        ("business.html", "For business"), ("safety.html", "Safety"), ("help.html", "Help")]
 
 ICON = {
@@ -68,7 +68,7 @@ def page(name, title, body, desc="Cinna is the social network for sport. Find ga
 <footer><div class="wrap">
   <div class="cols">
     <div>{WORDMARK}<p style="margin-top:12px;max-width:280px">The world plays together. The social network for sport, starting in Toronto.</p></div>
-    <div><h4>Product</h4><a href="discover.html">Discover</a><a href="index.html#competitions">Competitions</a><a href="index.html#fantasy">Fantasy</a><a href="index.html#status">Star Status</a></div>
+    <div><h4>Product</h4><a href="discover.html">Discover</a><a href="motorsport.html">Motorsport</a><a href="index.html#competitions">Competitions</a><a href="index.html#fantasy">Fantasy</a><a href="index.html#status">Star Status</a></div>
     <div><h4>Company</h4><a href="business.html">For business</a><a href="safety.html">Safety & verification</a><a href="help.html">Help centre</a></div>
     <div><h4>Legal</h4><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a><a href="guidelines.html">Community guidelines</a></div>
   </div>
@@ -324,6 +324,70 @@ business = f"""
 </section>
 """
 
+
+# ---------------------------------------------------------------- Motorsport
+VENUES = [
+  ("circuit", "Canadian Tire Motorsport Park", "Bowmanville", "3233 Concession Road 10", "Road course of about 4 km, plus a Driver Development Centre racing school.", "https://canadiantiremotorsportpark.com", "1572359642202-3cc832e60700"),
+  ("circuit", "Calabogie Motorsports Park", "Calabogie", "Ottawa Valley", "A 5.05 km road course, among the longest in Canada; track days and club racing.", "https://calabogiemotorsports.com", "1557775692-91fa57f514a6"),
+  ("circuit", "Shannonville Motorsport Park", "Shannonville", "7047 Old Highway 2", "Multi-layout road course of about 4 km, open since 1974.", "https://shannonville.com", "1467277378664-19a209d31b02"),
+  ("drag", "Toronto Motorsports Park", "Cayuga", "1040 Kohler Road", "A drag strip plus a road course of about 3 km.", "https://torontomotorsportspark.com", "1759169955381-0d930b1b2067"),
+  ("drag", "Grand Bend Motorplex", "Grand Bend", "70292 Grand Bend Line", "Quarter-mile drag strip and motocross, under an hour from London. Season runs May to October.", "https://grandbendmotorplex.com", "1635257600832-161522894a0c"),
+  ("oval", "Delaware Speedway", "Delaware, near London", "Middlesex County", "Stock-car oval racing close to London, for spectators and racers.", "https://delawarespeedway.ca", "1623255405531-f605a7a39e4c"),
+  ("karting", "3-S Go-Karts", "Sutton", "26346 Park Road", "A 1,000 m kart circuit that hosts championship events.", "https://3sgokarts.com", "1505570554449-69ce7d4fa36b"),
+  ("karting", "Warp Drive Race Park", "Windsor", "Next to Windsor Airport", "One of the largest outdoor concrete kart tracks in Canada.", "https://warpdriveracepark.com", "1560990817-4dea4e44b52e"),
+]
+KIND = {"circuit": "Road course", "drag": "Drag strip", "oval": "Oval", "karting": "Karting"}
+def venue_card(v):
+    k, name, town, addr, line, url, ph = v
+    return f"""<article class="card photo-card venue reveal" data-k="{k}">
+  <div class="ph"><img loading="lazy" alt="" src="{P(ph, 900)}"><span class="tag">{KIND[k]}</span></div>
+  <div class="body"><h3>{name}</h3><div class="sub">{town} · {addr}</div><p class="muted" style="font-size:14px;margin-top:10px">{line}</p>
+  <div class="foot"><a class="btn ghost" href="{url}" rel="noopener">Official site</a></div></div></article>"""
+motorsport = f"""
+<section class="hero" style="min-height:78svh">
+  <div class="bg"><img src="{P('1557775692-91fa57f514a6', 2200)}" alt=""></div>
+  <div class="wrap">
+    <span class="eyebrow" style="color:rgba(244,245,247,.6)">Motorsport on Cinna</span>
+    <h1 class="display" style="margin-top:16px;font-size:clamp(44px,7vw,96px)">From the court<br>to the <span class="grad-text">circuit.</span></h1>
+    <p class="lead">Track days, karting, drag nights and Cars &amp; Coffee. Find the places in Ontario where people who love driving meet, on closed courses.</p>
+  </div>
+</section>
+<section style="padding-top:80px">
+  <div class="wrap">
+    <div class="section-head"><span class="eyebrow">Places to drive · Ontario</span>
+      <h2 class="h2">Tracks and kart circuits.</h2>
+      <p class="lead">Real facilities, listed with each one's official site for sessions, rules and tickets.</p></div>
+    <div class="toolbar" id="vchips">
+      <button class="chip on" data-k="all">All</button><button class="chip" data-k="circuit">Road courses</button><button class="chip" data-k="drag">Drag strips</button><button class="chip" data-k="karting">Karting</button><button class="chip" data-k="oval">Ovals</button>
+    </div>
+    <div class="grid g3" id="venues">{''.join(venue_card(v) for v in VENUES)}</div>
+    <p class="notice" style="margin-top:24px">Cinna isn't affiliated with these facilities. Check each venue's site for current schedules, driver requirements and prices.</p>
+  </div>
+</section>
+<section style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="section-head"><span class="eyebrow">Coming with Cinna accounts</span><h2 class="h2">Your garage, your clubs,<br>your lap times.</h2></div>
+    <div class="grid g3">
+      {feature("camera", "Cinna Garage", "Showcase your cars and document every build. VINs, plates and where you keep a car are never required.")}
+      {feature("people", "Car clubs and Cars &amp; Coffee", "Join marque and local clubs, and set up private track days or invite-only meets for your group.")}
+      {feature("chart", "Driver history", "Lap times per track and configuration, kept apart from casual meets. Official results only from the organisers.")}
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap split">
+    <div><span class="eyebrow">Safety first</span><h2 class="h2" style="margin-top:14px">Closed courses only.</h2></div>
+    <div><p class="lead">Cinna lists driving events at authorised venues. We don't list street racing, timed public-road runs or unauthorised meets, and there are no public-road speed leaderboards. Group cruises follow the rules of the road and are never timed.</p>
+      <a class="btn ghost lg" href="business.html#join" style="margin-top:24px">List your track or club</a></div>
+  </div>
+</section>
+<script>
+document.getElementById('vchips').addEventListener('click', (e) => {{ const b = e.target.closest('button'); if (!b) return;
+  document.querySelectorAll('#vchips .chip').forEach((c) => c.classList.toggle('on', c === b));
+  document.querySelectorAll('#venues .venue').forEach((v) => {{ v.style.display = b.dataset.k === 'all' || v.dataset.k === b.dataset.k ? '' : 'none'; }}); }});
+</script>
+"""
+
 # ---------------------------------------------------------------- Accounts
 def auth(name, title, sub, button, alt):
     body = f"""
@@ -441,6 +505,7 @@ def build():
          "Cinna is the athletic network. Find a game, meet people who play, and build your sporting identity.", head=xp_head, body_class="xp", tail=xp_tail)
     page("competitions.html", "Competitions — Cinna", competitions, "Tournaments, leagues and free-to-play fantasy on Cinna.")
     page("discover.html", "Discover games and places to play — Cinna", discover, "Browse public sporting events and places to play in Toronto on Cinna.", scripts=("discover.js",))
+    page("motorsport.html", "Motorsport — Cinna", motorsport, "Track days, karting, drag strips and Cars & Coffee: motorsport venues in Ontario on Cinna.")
     page("business.html", "Cinna for business", business, "Verified business profiles, official events, tournaments and multi-location dashboards for sporting venues.")
     auth("signin.html", "Sign in", "Welcome back. Use the same account as the app.", "Sign in", 'New to Cinna? <a href="signup.html" style="color:var(--accent)">Create an account</a>')
     auth("signup.html", "Create your account", "One account for the Cinna app and website.", "Create account", 'Already have an account? <a href="signin.html" style="color:var(--accent)">Sign in</a>')
