@@ -10,6 +10,7 @@
     running: { name: 'Running', color: '#C74B6B', photos: ['1502904550040-7534597429ae', '1461896836934-ffe607ba8211'] },
     boxing: { name: 'Boxing', color: '#B8433A', photos: ['1517438322307-e67111335449', '1549719386-74dfcbf7dbed'] },
     fitness: { name: 'Fitness', color: '#7A6FD8', photos: ['1517836357463-d25dfeac3438', '1526506118085-60ce8714f8c5'] },
+    golf: { name: 'Golf', color: '#5E9C4F', photos: ['1500932334442-8761ee4810a7', '1538648759472-7251f7cb2c2f'] },
     hockey: { name: 'Hockey', color: '#4C8FD6', photos: ['1545471977-94cac22e71ed', '1580748141549-71748dbe0bdc'] },
   };
 
@@ -43,17 +44,20 @@
   const photo = (s, i = 0) => window.CINNA_PHOTO(SPORTS[s].photos[i % SPORTS[s].photos.length], 900);
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-  const state = { tab: 'events', sport: 'all', q: '' };
+  const params = new URLSearchParams(location.search);
+  const state = { tab: params.get('place') ? 'places' : 'events', sport: SPORTS[params.get('sport')] ? params.get('sport') : 'all', q: (params.get('place') || '').toLowerCase() };
   const grid = document.getElementById('results');
   const chips = document.getElementById('sport-chips');
   if (!grid) return;
 
   chips.innerHTML = ['all', ...Object.keys(SPORTS)].map((s) =>
-    `<button class="chip${s === 'all' ? ' on' : ''}" data-s="${s}">${s === 'all' ? 'All sports' : SPORTS[s].name}</button>`).join('');
+    `<button class="chip${s === state.sport ? ' on' : ''}" data-s="${s}">${s === 'all' ? 'All sports' : SPORTS[s].name}</button>`).join('');
   chips.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
     state.sport = b.dataset.s; chips.querySelectorAll('.chip').forEach((c) => c.classList.toggle('on', c === b)); render();
   });
+  document.getElementById('q').value = params.get('place') || '';
+  document.querySelectorAll('.tabs button').forEach((x) => x.classList.toggle('on', x.dataset.t === state.tab));
   document.getElementById('q').addEventListener('input', (e) => { state.q = e.target.value.toLowerCase(); render(); });
   document.querySelectorAll('.tabs button').forEach((b) => b.addEventListener('click', () => {
     state.tab = b.dataset.t; document.querySelectorAll('.tabs button').forEach((x) => x.classList.toggle('on', x === b)); render();

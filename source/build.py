@@ -31,7 +31,7 @@ def star(t):
             f'<stop offset="0" stop-color="{a}"/><stop offset=".5" stop-color="{b}"/><stop offset="1" stop-color="{c}"/></linearGradient></defs>'
             f'<path fill="url(#g{t})" stroke="rgba(255,255,255,.35)" stroke-width=".4" d="M12 2.6l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.3l-5.9 3.2 1.3-6.5L2.5 9.4l6.6-.8z"/></svg>')
 
-def page(name, title, body, desc="Cinna is the social network for sport. Find games near you, meet people who play, and build your sporting identity.", scripts=()):
+def page(name, title, body, desc="Cinna is the social network for sport. Find games near you, meet people who play, and build your sporting identity.", scripts=(), head="", body_class="", tail=""):
     links = "".join(f'<a href="{h}"{" class=active" if h == name else ""}>{t}</a>' for h, t in NAV)
     extra = "".join(f'<script src="assets/{s}" defer></script>' for s in scripts)
     html = f"""<!doctype html>
@@ -50,8 +50,9 @@ def page(name, title, body, desc="Cinna is the social network for sport. Find ga
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/styles.css">
+{head}
 </head>
-<body>
+<body class="{body_class}">
 <header class="nav"><div class="wrap">
   <a href="index.html" aria-label="Cinna home">{WORDMARK}</a>
   <nav class="links">{links}</nav>
@@ -73,7 +74,7 @@ def page(name, title, body, desc="Cinna is the social network for sport. Find ga
   </div>
   <div class="legal"><span>© {YEAR} Cinna. All rights reserved.</span><span>Photography from Unsplash.</span></div>
 </div></footer>
-<script src="assets/site.js" defer></script>{extra}
+<script src="assets/site.js" defer></script>{extra}{tail}
 </body>
 </html>"""
     (OUT / name).write_text(html)
@@ -258,6 +259,18 @@ home = f"""
 </section>
 """
 
+# ---------------------------------------------------------------- Competitions
+_comp_start = home.index('<section id="competitions"'); _comp_end = home.index('<section', _comp_start + 10)
+_fan_end = home.index('<section', _comp_end + 10)
+competitions = (home[_comp_start:_comp_end].replace('id="competitions"', 'id="tournaments"')
+  + home[_comp_end:_fan_end].replace('id="fantasy"', 'id="leagues"')
+  + f"""<section id="create"><div class="wrap"><div class="card cta-band">
+    <span class="eyebrow">Create a competition</span>
+    <h2 class="h2" style="margin-top:14px">Run your own tournament or league.</h2>
+    <p class="lead" style="margin:18px auto 0">Organiser tools for brackets, schedules, rosters and results open with Cinna accounts. Join the beta to be first in.</p>
+    <div style="margin-top:28px"><a class="btn primary lg" href="{BETA}">Join the iPhone beta</a></div></div></div></section>""")
+competitions = competitions.replace('<section id="tournaments"', '<section id="tournaments" style="padding-top:80px"', 1)
+
 # ---------------------------------------------------------------- Discover
 discover = """
 <section style="padding-top:72px">
@@ -302,7 +315,7 @@ business = f"""
     <p class="lead">Basketball complexes, soccer facilities, tennis and pickleball clubs, golf courses, gyms, boxing clubs, recreation centres, universities, academies, professional organisations, tournament organisers and community associations.</p>
   </div>
 </section>
-<section>
+<section id="join">
   <div class="wrap"><div class="card cta-band">
     <h2 class="h2">Business accounts open soon.</h2>
     <p class="lead" style="margin:18px auto 0">Business registration and verification open with the next platform release. Join the beta now to see how venues appear to players.</p>
@@ -328,7 +341,8 @@ def auth(name, title, sub, button, alt):
     </form>
     <p class="small" style="margin-top:18px;text-align:center">{alt}</p>
   </div></div>
-</section>"""
+</section>
+<script>if (new URLSearchParams(location.search).get('type') === 'business') {{ const h = document.querySelector('.form h1'); h.textContent = '{"Business sign-in" if name == "signin.html" else "Create a business account"}'; document.querySelector('.form .muted').textContent = 'For venues, clubs and organisers.'; }}</script>"""
     page(name, f"{title} — Cinna", body)
 
 # ---------------------------------------------------------------- Docs
@@ -417,8 +431,15 @@ terms_doc = """
 def build():
     if OUT.exists(): shutil.rmtree(OUT)
     (OUT / "assets").mkdir(parents=True)
-    for f in (ROOT / "assets").iterdir(): shutil.copy(f, OUT / "assets" / f.name)
-    page("index.html", "Cinna — The world plays together", home)
+    shutil.rmtree(OUT / "assets"); shutil.copytree(ROOT / "assets", OUT / "assets", ignore=shutil.ignore_patterns("home.html"))
+    xp_head = """<link rel="stylesheet" href="assets/experience.css"><link rel="stylesheet" href="assets/vendor/maplibre-gl.css">
+<script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.js","three/addons/":"./assets/vendor/three/addons/"}}</script>"""
+    xp_tail = """<script src="assets/vendor/gsap.min.js"></script><script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script>gsap.registerPlugin(ScrollTrigger)</script><script src="assets/vendor/maplibre-gl.js" defer></script>
+<script type="module" src="assets/experience.js"></script>"""
+    page("index.html", "Cinna — The world plays together", (ROOT / "assets/home.html").read_text(),
+         "Cinna is the athletic network. Find a game, meet people who play, and build your sporting identity.", head=xp_head, body_class="xp", tail=xp_tail)
+    page("competitions.html", "Competitions — Cinna", competitions, "Tournaments, leagues and free-to-play fantasy on Cinna.")
     page("discover.html", "Discover games and places to play — Cinna", discover, "Browse public sporting events and places to play in Toronto on Cinna.", scripts=("discover.js",))
     page("business.html", "Cinna for business", business, "Verified business profiles, official events, tournaments and multi-location dashboards for sporting venues.")
     auth("signin.html", "Sign in", "Welcome back. Use the same account as the app.", "Sign in", 'New to Cinna? <a href="signup.html" style="color:var(--accent)">Create an account</a>')
