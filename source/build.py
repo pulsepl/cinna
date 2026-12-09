@@ -57,8 +57,8 @@ def page(name, title, body, desc="Cinna is the social network for sport. Find ga
   <a href="index.html" aria-label="Cinna home">{WORDMARK}</a>
   <nav class="links">{links}</nav>
   <div class="right">
-    <a class="btn ghost" href="signin.html">Sign in</a>
-    <a class="btn primary" href="index.html#download">Get the app</a>
+    <a class="btn ghost" href="app/#/signin">Sign in</a>
+    <a class="btn primary" href="app/#/signup">Get started</a>
     <button class="menu-btn" aria-label="Menu">☰</button>
   </div>
 </div></header>
@@ -68,8 +68,8 @@ def page(name, title, body, desc="Cinna is the social network for sport. Find ga
 <footer><div class="wrap">
   <div class="cols">
     <div>{WORDMARK}<p style="margin-top:12px;max-width:280px">The world plays together. The social network for sport, starting in Toronto.</p></div>
-    <div><h4>Product</h4><a href="discover.html">Discover</a><a href="motorsport.html">Motorsport</a><a href="index.html#competitions">Competitions</a><a href="index.html#fantasy">Fantasy</a><a href="index.html#status">Star Status</a></div>
-    <div><h4>Company</h4><a href="business.html">For business</a><a href="safety.html">Safety & verification</a><a href="help.html">Help centre</a></div>
+    <div><h4>Product</h4><a href="discover.html">Discover</a><a href="motorsport.html">Motorsport</a><a href="index.html#competitions">Competitions</a><a href="index.html#fantasy">Fantasy</a><a href="index.html#status">Star Status</a><a href="app/#/signup">Create an account</a><a href="app/#/signin">Sign in</a></div>
+    <div><h4>Company</h4><a href="about.html">About Cinna</a><a href="business.html">For business</a><a href="safety.html">Safety & verification</a><a href="help.html">Help centre</a></div>
     <div><h4>Legal</h4><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a><a href="guidelines.html">Community guidelines</a></div>
   </div>
   <div class="legal"><span>© {YEAR} Cinna. All rights reserved.</span><span>Photography from Unsplash.</span></div>
@@ -317,9 +317,9 @@ business = f"""
 </section>
 <section id="join">
   <div class="wrap"><div class="card cta-band">
-    <h2 class="h2">Business accounts open soon.</h2>
-    <p class="lead" style="margin:18px auto 0">Business registration and verification open with the next platform release. Join the beta now to see how venues appear to players.</p>
-    <div style="margin-top:28px"><a class="btn primary lg" href="{BETA}">Join the iPhone beta</a></div>
+    <h2 class="h2">Business workspaces open soon.</h2>
+    <p class="lead" style="margin:18px auto 0">Organization profiles, venue claims with verification, staff permissions and official events open in the next stages of the platform. Create a personal Cinna account today: your business workspace will attach to it, so there's nothing to redo.</p>
+    <div style="margin-top:28px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn primary lg" href="app/#/signup">Create your account</a><a class="btn ghost lg" href="{BETA}">Join the iPhone beta</a></div>
   </div></div>
 </section>
 """
@@ -389,25 +389,16 @@ document.getElementById('vchips').addEventListener('click', (e) => {{ const b = 
 """
 
 # ---------------------------------------------------------------- Accounts
-def auth(name, title, sub, button, alt):
-    body = f"""
-<section style="padding:90px 0">
-  <div class="wrap"><div class="card form">
-    {WORDMARK}
-    <h1 style="margin-top:22px">{title}</h1>
-    <p class="muted">{sub}</p>
-    <div class="notice" style="margin-top:20px">Web accounts open soon. You'll use the same account here and in the Cinna app.</div>
-    <form onsubmit="return false">
-      {'<label class="field">Full name<input autocomplete="name" disabled></label>' if name == 'signup.html' else ''}
-      <label class="field">Email<input type="email" autocomplete="email" disabled></label>
-      <label class="field">Password<input type="password" autocomplete="{'new-password' if name == 'signup.html' else 'current-password'}" disabled></label>
-      <button class="btn primary lg" disabled>{button}</button>
-    </form>
-    <p class="small" style="margin-top:18px;text-align:center">{alt}</p>
-  </div></div>
-</section>
-<script>if (new URLSearchParams(location.search).get('type') === 'business') {{ const h = document.querySelector('.form h1'); h.textContent = '{"Business sign-in" if name == "signin.html" else "Create a business account"}'; document.querySelector('.form .muted').textContent = 'For venues, clubs and organisers.'; }}</script>"""
-    page(name, f"{title} — Cinna", body)
+def auth(name, title, route):
+    """signin.html and signup.html predate the web app; they forward to it, keeping ?type=business."""
+    html = f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title} — Cinna</title><meta name="robots" content="noindex"><link rel="icon" href="assets/icon.png">
+<script>location.replace(new URLSearchParams(location.search).get('type') === 'business' ? 'app/#/signup?type=business' : 'app/#{route}');</script>
+<meta http-equiv="refresh" content="1; url=app/#{route}">
+</head><body style="font-family:-apple-system,sans-serif;background:#0C0D0F;color:#F4F5F7;padding:40px">
+<p><a style="color:#7FAAEB" href="app/#{route}">Continue to {title.lower()}</a></p></body></html>"""
+    (OUT / name).write_text(html)
 
 # ---------------------------------------------------------------- Docs
 help_doc = """
@@ -492,6 +483,21 @@ terms_doc = """
 <h2>Governing law</h2><p>These terms are governed by the laws of Ontario and the federal laws of Canada.</p>
 """
 
+
+about_doc = f"""
+<span class="eyebrow">About Cinna</span><h1>The world plays together.</h1>
+<p>Cinna exists to bring people together through sport: to make it effortless to find a game, build real connections and grow as an athlete.</p>
+<h2>Connect. Play. Perform. Compete. Belong.</h2>
+<p><b>Connect</b> with people who play what you play, near you. <b>Play</b> more often, with games that are easy to find and join. <b>Perform</b> with an athletic record built from verified games, not self-reported numbers. <b>Compete</b> in leagues, tournaments and free-to-play fantasy. <b>Belong</b> to clubs and communities that meet in real life.</p>
+<h2>What we measure</h2>
+<p>Our North Star is the number of real-world games and sessions completed each week through Cinna, not time spent in the app. Technology is the bridge. Real life is the destination.</p>
+<h2>Where we are</h2>
+<p>Cinna is in beta. Accounts, profiles and the athlete dashboard are on the web now. Friends and messaging come next, then real games, business workspaces, the iPhone app connection, verified statistics and motorsport. We never show placeholder games or invented activity to make the platform look busy.</p>
+<h2>Built in Ontario</h2>
+<p>Cinna starts in London and Toronto, and its database is hosted in Canada.</p>
+<p style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn primary" href="app/#/signup">Create your account</a><a class="btn ghost" href="{BETA}">Join the iPhone beta</a></p>
+"""
+
 def build():
     if OUT.exists(): shutil.rmtree(OUT)
     (OUT / "assets").mkdir(parents=True)
@@ -507,8 +513,10 @@ def build():
     page("discover.html", "Discover games and places to play — Cinna", discover, "Browse public sporting events and places to play in Toronto on Cinna.", scripts=("discover.js",))
     page("motorsport.html", "Motorsport — Cinna", motorsport, "Track days, karting, drag strips and Cars & Coffee: motorsport venues in Ontario on Cinna.")
     page("business.html", "Cinna for business", business, "Verified business profiles, official events, tournaments and multi-location dashboards for sporting venues.")
-    auth("signin.html", "Sign in", "Welcome back. Use the same account as the app.", "Sign in", 'New to Cinna? <a href="signup.html" style="color:var(--accent)">Create an account</a>')
-    auth("signup.html", "Create your account", "One account for the Cinna app and website.", "Create account", 'Already have an account? <a href="signin.html" style="color:var(--accent)">Sign in</a>')
+    auth("signin.html", "Sign in", "/signin")
+    auth("signup.html", "Create your account", "/signup")
+    doc("about.html", "About Cinna", about_doc, "Cinna brings people together through sport. Our mission, our five pillars and what we measure.")
+    build_app()
     doc("help.html", "Help centre", help_doc, "Answers to common questions about Cinna.")
     doc("safety.html", "Safety & verification", safety_doc, "How Cinna approaches safety, identity verification and trust.")
     doc("guidelines.html", "Community guidelines", guidelines_doc, "The rules for playing fair on Cinna.")
@@ -516,6 +524,16 @@ def build():
     doc("terms.html", "Terms of service", terms_doc, "The terms for using Cinna.")
     (OUT / ".nojekyll").write_text("")
     (OUT / "404.html").write_text((OUT / "index.html").read_text())
+
+def build_app():
+    """Builds the signed-in web app (app/, Vite + React + TypeScript) into site/app."""
+    import json, os, subprocess
+    cfg = json.loads((ROOT / "cinna.config.json").read_text()) if (ROOT / "cinna.config.json").exists() else {}
+    env = dict(os.environ, VITE_SUPABASE_URL=os.environ.get("VITE_SUPABASE_URL", cfg.get("supabase_url", "")),
+               VITE_SUPABASE_ANON_KEY=os.environ.get("VITE_SUPABASE_ANON_KEY", cfg.get("supabase_anon_key", "")),
+               VITE_SITE_URL=os.environ.get("VITE_SITE_URL", cfg.get("site_url", "")),
+               VITE_ENV_NAME=os.environ.get("VITE_ENV_NAME", cfg.get("env_name", "production")))
+    subprocess.run(["npx", "vite", "build", "--outDir", str(OUT / "app"), "--emptyOutDir"], cwd=ROOT / "app", env=env, check=True, capture_output=True)
 
 if __name__ == "__main__":
     build()

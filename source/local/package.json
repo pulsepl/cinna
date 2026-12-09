@@ -1,0 +1,7 @@
+{
+  "name": "cinna-local-stack",
+  "private": true,
+  "type": "module",
+  "description": "Local-only stand-ins used to test Cinna against real Postgres and Supabase Auth.",
+  "dependencies": { "pg": "^8.13.1" }
+}

@@ -1,0 +1,7 @@
+{
+  "_comment": "Public client configuration for the production web app. The publishable key is designed to be shipped in browsers; access is controlled by the database's grants and row-level security. Never put a secret key here.",
+  "supabase_url": "https://zqgklsmypsbnketzvukg.supabase.co",
+  "supabase_anon_key": "sb_publishable_wdrcebxYwAIitTqPCLw_7g_BpcuhP7b",
+  "site_url": "https://pulsepl.github.io/cinna",
+  "env_name": "production"
+}

@@ -1,59 +1,7 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sign in — Cinna</title>
-<meta name="description" content="Cinna is the social network for sport. Find games near you, meet people who play, and build your sporting identity.">
-<meta property="og:title" content="Sign in — Cinna">
-<meta property="og:description" content="Cinna is the social network for sport. Find games near you, meet people who play, and build your sporting identity.">
-<meta property="og:image" content="https://images.unsplash.com/photo-1546519638-68e109498ffc?w=1200&q=72&auto=format&fit=crop">
-<meta name="theme-color" content="#0C0D0F">
-<link rel="icon" href="assets/icon.png">
-<link rel="apple-touch-icon" href="assets/icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/styles.css">
-
-</head>
-<body class="">
-<header class="nav"><div class="wrap">
-  <a href="index.html" aria-label="Cinna home"><img class="logo-img" src="assets/wordmark.png" alt="Cinna" width="120" height="18"></a>
-  <nav class="links"><a href="discover.html">Discover</a><a href="motorsport.html">Motorsport</a><a href="competitions.html">Competitions</a><a href="business.html">For business</a><a href="safety.html">Safety</a><a href="help.html">Help</a></nav>
-  <div class="right">
-    <a class="btn ghost" href="signin.html">Sign in</a>
-    <a class="btn primary" href="index.html#download">Get the app</a>
-    <button class="menu-btn" aria-label="Menu">☰</button>
-  </div>
-</div></header>
-<main>
-
-<section style="padding:90px 0">
-  <div class="wrap"><div class="card form">
-    <img class="logo-img" src="assets/wordmark.png" alt="Cinna" width="120" height="18">
-    <h1 style="margin-top:22px">Sign in</h1>
-    <p class="muted">Welcome back. Use the same account as the app.</p>
-    <div class="notice" style="margin-top:20px">Web accounts open soon. You'll use the same account here and in the Cinna app.</div>
-    <form onsubmit="return false">
-      
-      <label class="field">Email<input type="email" autocomplete="email" disabled></label>
-      <label class="field">Password<input type="password" autocomplete="current-password" disabled></label>
-      <button class="btn primary lg" disabled>Sign in</button>
-    </form>
-    <p class="small" style="margin-top:18px;text-align:center">New to Cinna? <a href="signup.html" style="color:var(--accent)">Create an account</a></p>
-  </div></div>
-</section>
-<script>if (new URLSearchParams(location.search).get('type') === 'business') { const h = document.querySelector('.form h1'); h.textContent = 'Business sign-in'; document.querySelector('.form .muted').textContent = 'For venues, clubs and organisers.'; }</script>
-</main>
-<footer><div class="wrap">
-  <div class="cols">
-    <div><img class="logo-img" src="assets/wordmark.png" alt="Cinna" width="120" height="18"><p style="margin-top:12px;max-width:280px">The world plays together. The social network for sport, starting in Toronto.</p></div>
-    <div><h4>Product</h4><a href="discover.html">Discover</a><a href="motorsport.html">Motorsport</a><a href="index.html#competitions">Competitions</a><a href="index.html#fantasy">Fantasy</a><a href="index.html#status">Star Status</a></div>
-    <div><h4>Company</h4><a href="business.html">For business</a><a href="safety.html">Safety & verification</a><a href="help.html">Help centre</a></div>
-    <div><h4>Legal</h4><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a><a href="guidelines.html">Community guidelines</a></div>
-  </div>
-  <div class="legal"><span>© 2026 Cinna. All rights reserved.</span><span>Photography from Unsplash.</span></div>
-</div></footer>
-<script src="assets/site.js" defer></script>
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in — Cinna</title><meta name="robots" content="noindex"><link rel="icon" href="assets/icon.png">
+<script>location.replace(new URLSearchParams(location.search).get('type') === 'business' ? 'app/#/signup?type=business' : 'app/#/signin');</script>
+<meta http-equiv="refresh" content="1; url=app/#/signin">
+</head><body style="font-family:-apple-system,sans-serif;background:#0C0D0F;color:#F4F5F7;padding:40px">
+<p><a style="color:#7FAAEB" href="app/#/signin">Continue to sign in</a></p></body></html>
