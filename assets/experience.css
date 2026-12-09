@@ -1,5 +1,6 @@
 /* Cinna — one continuous journey. A single pinned frame hosts the WebGL world,
    the map and the phone; overlays are plain accessible HTML driven by one progress value. */
+:root { --env: 150,160,176; --shade: 27,29,32; }
 .xp { background: #050506; color: #F4F5F7; }
 .xp .nav { background: rgba(5,5,6,.3); border-bottom-color: rgba(255,255,255,.06); }
 .xp .nav .logo-img { filter: none !important; }
@@ -219,3 +220,19 @@ body.xp footer .logo-img { filter: none; }
 .dash .chart { height: 110px; display: flex; align-items: flex-end; gap: 6px; padding: 12px; background: rgba(255,255,255,.03); border-radius: 12px; border: 1px solid rgba(255,255,255,.08); }
 .dash .chart i { flex: 1; background: linear-gradient(#F4F5F7, rgba(244,245,247,.35)); border-radius: 3px 3px 0 0; transform-origin: bottom; }
 
+
+/* Glass that takes on the colour of the world behind it */
+.glass-btn { background: linear-gradient(135deg, rgba(var(--env), .30) 0%, rgba(255,255,255,.07) 55%, rgba(var(--env), .12) 100%);
+  border-color: rgba(255,255,255,.2); box-shadow: inset 0 1px 0 rgba(255,255,255,.28), inset 0 -1px 0 rgba(var(--env), .25), 0 14px 34px -14px rgba(var(--shade), .9);
+  transition: transform .25s cubic-bezier(.2,.7,.2,1), background .6s, border-color .25s, box-shadow .6s; }
+.glass-btn:hover { background: linear-gradient(135deg, rgba(var(--env), .42) 0%, rgba(255,255,255,.12) 60%); }
+.glass-btn.solid { background: linear-gradient(180deg, #FFFFFF, #E9EBEE); color: #0A0A0B; box-shadow: 0 14px 34px -14px rgba(var(--shade), .9), inset 0 -1px 0 rgba(0,0,0,.08); }
+.journey .glass-panel, .hs { background: linear-gradient(150deg, rgba(var(--env), .26), rgba(18,20,23,.5) 55%); border-color: rgba(255,255,255,.16);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 30px 80px -30px rgba(var(--shade), .95); transition: background .6s; }
+.hs::before { background: rgb(var(--env)); box-shadow: 0 0 0 4px rgba(255,255,255,.18); }
+.progress i { background: linear-gradient(90deg, rgba(255,255,255,.7), rgba(var(--env), .95)); }
+.ov.left::before { background: radial-gradient(closest-side, rgba(var(--shade), .72), rgba(var(--shade), 0)); }
+.ov.caption::before { background: radial-gradient(closest-side, rgba(var(--shade), .6), rgba(var(--shade), 0)); }
+.ov.top::before { background: radial-gradient(closest-side, rgba(var(--shade), .7), rgba(var(--shade), 0)); }
+.ov .kicker { color: rgba(255,255,255,.72); }
+.ov .headline { text-shadow: 0 2px 30px rgba(var(--shade), .45); }
