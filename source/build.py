@@ -5,7 +5,8 @@ ROOT = pathlib.Path(__file__).parent
 OUT = ROOT / "site"
 BETA = "https://testflight.apple.com/join/S8zFKzYh"
 P = lambda i, w=1600: f"https://images.unsplash.com/photo-{i}?w={w}&q=72&auto=format&fit=crop"
-WORDMARK = '<span class="wordmark">c<span class="one">1</span>nna</span>'
+WORDMARK = '<img class="logo-img" src="assets/wordmark.png" alt="Cinna" width="120" height="18">'
+LOGO = '<img class="logo-img logo-full" src="assets/logo.png" alt="Cinna">'
 YEAR = datetime.date.today().year
 
 NAV = [("discover.html", "Discover"), ("index.html#competitions", "Competitions"), ("index.html#fantasy", "Fantasy"),
@@ -244,7 +245,7 @@ home = f"""
 <section id="download">
   <div class="wrap">
     <div class="card cta-band reveal">
-      {WORDMARK.replace('class="wordmark"', 'class="wordmark" style="font-size:40px"')}
+      {LOGO}
       <h2 class="h2" style="margin-top:18px">Your next game is<br>closer than you think.</h2>
       <p class="lead" style="margin:18px auto 0">Cinna is in private beta on iPhone. Join through TestFlight and play this week.</p>
       <div style="display:flex;gap:12px;justify-content:center;margin-top:30px;flex-wrap:wrap">
