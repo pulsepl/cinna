@@ -332,9 +332,9 @@ VENUES = [
   ("circuit", "Shannonville Motorsport Park", "Shannonville", "7047 Old Highway 2", "Multi-layout road course of about 4 km, open since 1974.", "https://shannonville.com", "1467277378664-19a209d31b02"),
   ("drag", "Toronto Motorsports Park", "Cayuga", "1040 Kohler Road", "A drag strip plus a road course of about 3 km.", "https://torontomotorsportspark.com", "1759169955381-0d930b1b2067"),
   ("drag", "Grand Bend Motorplex", "Grand Bend", "70292 Grand Bend Line", "Quarter-mile drag strip and motocross, under an hour from London. Season runs May to October.", "https://grandbendmotorplex.com", "1635257600832-161522894a0c"),
-  ("oval", "Delaware Speedway", "Delaware, near London", "Middlesex County", "Stock-car oval racing close to London, for spectators and racers.", "https://delawarespeedway.ca", "1623255405531-f605a7a39e4c"),
-  ("karting", "3-S Go-Karts", "Sutton", "26346 Park Road", "A 1,000 m kart circuit that hosts championship events.", "https://3sgokarts.com", "1505570554449-69ce7d4fa36b"),
-  ("karting", "Warp Drive Race Park", "Windsor", "Next to Windsor Airport", "One of the largest outdoor concrete kart tracks in Canada.", "https://warpdriveracepark.com", "1560990817-4dea4e44b52e"),
+  ("oval", "Delaware Speedway", "Delaware, near London", "1640 Gideon Drive", "Half-mile paved oval, open since 1952, with stock-car racing on summer Friday nights.", "https://delawarespeedway.com", "1623255405531-f605a7a39e4c"),
+  ("karting", "3-S Go-Karts", "Sutton", "26346 Park Road", "A 1,000 m kart circuit that hosts championship events.", "https://3sgokartsinternational.com", "1505570554449-69ce7d4fa36b"),
+  ("karting", "Warp Drive Race Park", "Windsor", "Next to Windsor Airport", "One of the largest outdoor concrete kart tracks in Canada. Seasonal, so check dates before you go.", "https://visitwindsoressex.com/places/warp-drive/", "1560990817-4dea4e44b52e"),
 ]
 KIND = {"circuit": "Road course", "drag": "Drag strip", "oval": "Oval", "karting": "Karting"}
 def venue_card(v):
@@ -342,7 +342,7 @@ def venue_card(v):
     return f"""<article class="card photo-card venue reveal" data-k="{k}">
   <div class="ph"><img loading="lazy" alt="" src="{P(ph, 900)}"><span class="tag">{KIND[k]}</span></div>
   <div class="body"><h3>{name}</h3><div class="sub">{town} · {addr}</div><p class="muted" style="font-size:14px;margin-top:10px">{line}</p>
-  <div class="foot"><a class="btn ghost" href="{url}" rel="noopener">Official site</a></div></div></article>"""
+  <div class="foot"><a class="btn ghost" href="{url}" rel="noopener">{"Venue info" if "visitwindsor" in url else "Official site"}</a></div></div></article>"""
 motorsport = f"""
 <section class="hero" style="min-height:78svh">
   <div class="bg"><img src="{P('1557775692-91fa57f514a6', 2200)}" alt=""></div>
@@ -361,7 +361,7 @@ motorsport = f"""
       <button class="chip on" data-k="all">All</button><button class="chip" data-k="circuit">Road courses</button><button class="chip" data-k="drag">Drag strips</button><button class="chip" data-k="karting">Karting</button><button class="chip" data-k="oval">Ovals</button>
     </div>
     <div class="grid g3" id="venues">{''.join(venue_card(v) for v in VENUES)}</div>
-    <p class="notice" style="margin-top:24px">Cinna isn't affiliated with these facilities. Check each venue's site for current schedules, driver requirements and prices.</p>
+    <p class="notice" style="margin-top:24px">Cinna isn't affiliated with these facilities. Check each venue's site for current schedules, driver requirements and prices. Photos are illustrative and don't show these venues.</p>
   </div>
 </section>
 <section style="background:var(--bg2)">
