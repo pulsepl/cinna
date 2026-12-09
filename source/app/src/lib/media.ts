@@ -13,24 +13,33 @@ const ACCEPTED = ['image/jpeg', 'image/png', 'image/webp', 'image/heic', 'image/
 export async function prepareImage(file: File, maxW: number, maxH: number): Promise<Blob> {
   if (!ACCEPTED.includes(file.type) && !/\.(jpe?g|png|webp|heic|heif)$/i.test(file.name)) throw new Error('Choose a JPEG, PNG, WebP or HEIC photo.');
   if (file.size > 20 * 1024 * 1024) throw new Error('That photo is over 20 MB. Choose a smaller one.');
-  let bitmap: ImageBitmap;
-  try {
-    bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' });
-  } catch {
-    throw new Error('This browser can’t read that photo. Try a JPEG or PNG.');
-  }
-  const scale = Math.min(1, maxW / bitmap.width, maxH / bitmap.height);
-  const w = Math.max(1, Math.round(bitmap.width * scale));
-  const h = Math.max(1, Math.round(bitmap.height * scale));
+  const source = await decode(file);
+  const scale = Math.min(1, maxW / source.width, maxH / source.height);
+  const w = Math.max(1, Math.round(source.width * scale));
+  const h = Math.max(1, Math.round(source.height * scale));
   const canvas = document.createElement('canvas');
   canvas.width = w; canvas.height = h;
-  canvas.getContext('2d')!.drawImage(bitmap, 0, 0, w, h);
-  bitmap.close();
+  canvas.getContext('2d')!.drawImage(source.image, 0, 0, w, h);
+  source.done();
   const toBlob = (type: string, q: number) => new Promise<Blob | null>((r) => canvas.toBlob(r, type, q));
-  const blob = (await toBlob('image/webp', 0.86)) ?? (await toBlob('image/jpeg', 0.88));
+  // Browsers that can't encode WebP (older Safari) silently return PNG, so check the type we got.
+  let blob = await toBlob('image/webp', 0.86);
+  if (!blob || blob.type !== 'image/webp') blob = await toBlob('image/jpeg', 0.88);
   if (!blob) throw new Error('That photo couldn’t be processed.');
   if (blob.size > 5 * 1024 * 1024) throw new Error('That photo is still too large after resizing.');
   return blob;
+}
+
+/** Decodes a photo, honouring its orientation, with fallbacks for browsers (Safari, HEIC) that need them. */
+async function decode(file: File): Promise<{ image: CanvasImageSource; width: number; height: number; done: () => void }> {
+  for (const attempt of [() => createImageBitmap(file, { imageOrientation: 'from-image' }), () => createImageBitmap(file)]) {
+    try { const b = await attempt(); return { image: b, width: b.width, height: b.height, done: () => b.close() }; } catch { /* try the next way */ }
+  }
+  const url = URL.createObjectURL(file);
+  const img = new Image();
+  img.src = url;
+  try { await img.decode(); } catch { URL.revokeObjectURL(url); throw new Error('This browser can’t read that photo. Try a JPEG or PNG.'); }
+  return { image: img, width: img.naturalWidth, height: img.naturalHeight, done: () => URL.revokeObjectURL(url) };
 }
 
 /** Uploads a new profile photo or cover, points the profile at it, then removes the old file. */
